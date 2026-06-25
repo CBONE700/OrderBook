@@ -2,7 +2,8 @@
 
 #include <iostream>
 
-int main() {
+int main()
+{
   Orderbook orderbook;
   const OrderId orderId = 1;
   orderbook.AddOrder(std::make_shared<Order>(OrderType::GoodTillCancel, orderId, Side::Buy, 100, 10));

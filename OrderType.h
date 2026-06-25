@@ -1,6 +1,7 @@
-#pragma once 
+#pragma once
 
-enum class OrderType {
+enum class OrderType
+{
   GoodTillCancel,
   FillAndKill,
   Market

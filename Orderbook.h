@@ -9,28 +9,30 @@
 #include <map>
 #include <unordered_map>
 
-class Orderbook {
+class Orderbook
+{
 private:
-  struct OrderEntry {
-    OrderPointer order_{ nullptr };
-    OrderPointers::iterator location_;
-  };
+    struct OrderEntry
+    {
+        OrderPointer order_{nullptr};
+        OrderPointers::iterator location_;
+    };
 
-  std::map<Price, OrderPointers, std::greater<Price>> bids_;
-  std::map<Price, OrderPointers, std::less<Price>> asks_;
-  std::unordered_map<OrderId, OrderEntry> orders_;
+    std::map<Price, OrderPointers, std::greater<Price>> bids_;
+    std::map<Price, OrderPointers, std::less<Price>> asks_;
+    std::unordered_map<OrderId, OrderEntry> orders_;
 
-  bool CanMatch(Side side, Price price) const;
+    bool CanMatch(Side side, Price price) const;
 
-  Trades MatchOrders();
+    Trades MatchOrders();
 
 public:
-  Trades AddOrder(OrderPointer order);
-  void CancelOrder(OrderId orderId);
+    Trades AddOrder(OrderPointer order);
+    void CancelOrder(OrderId orderId);
 
-  Trades MatchOrder(OrderModify order);
+    Trades ModifyOrder(OrderPointer order);
 
-  std::size_t Size() const { return orders_.size(); }
+    std::size_t Size() const { return orders_.size(); }
 
-  OrderbookLevelInfos GetOrderInfos() const;
+    OrderbookLevelInfos GetOrderInfos() const;
 };
